@@ -132,7 +132,6 @@ This project provides practical experience with AWS networking, compute resource
 
 Project Status: Phase 1 – Infrastructure Setup and High Availability
 
-
 # AWS VPC – Secure and Highly Available Network Architecture
 
 ## Phase 2 – VPC Networking and Network Security
@@ -158,15 +157,134 @@ An Internet Gateway (IGW) provides Internet connectivity to public resources, wh
 
 ## 🏗️ AWS Services and Components Used
 
-| Component           | Purpose |
+| Component | Purpose |
 |---|---|
-| Amazon VPC           | Create an isolated network environment |
-| Availability Zones   | Provide infrastructure redundancy |
-| Public Subnets       | Host resources requiring direct Internet connectivity |
-| Private Subnets      | Host resources isolated from direct Internet access |
+| Amazon VPC | Create an isolated network environment |
+| Availability Zones | Provide infrastructure redundancy |
+| Public Subnets | Host resources requiring direct Internet connectivity |
+| Private Subnets | Host resources isolated from direct Internet access |
 | Internet Gateway (IGW) | Enable Internet connectivity for public resources |
-| NAT Gateway          | Allow outbound Internet access from private resources |
-| Route Tables         | Control network traffic routing |
-| Amazon EC2           | Deploy instances for connectivity testing |
-| Security Groups      | Control instance-level inbound and outbound traffic |
-| Network ACLs         | Control subnet
+| NAT Gateway | Allow outbound Internet access from private resources |
+| Route Tables | Control network traffic routing |
+| Amazon EC2 | Deploy instances for connectivity testing |
+| Security Groups | Control instance-level inbound and outbound traffic |
+| Network ACLs | Control subnet-level inbound and outbound traffic |
+
+## 🏛️ Network Architecture
+
+### VPC Configuration
+
+| Configuration | Value |
+|---|---|
+| VPC CIDR | `10.0.0.0/16` |
+| Availability Zones | 2 |
+| Public Subnets | 2 |
+| Private Subnets | 2 |
+| Internet Gateway | 1 |
+| NAT Gateway | 1 |
+
+### Subnet Configuration
+
+| Subnet | Availability Zone | CIDR Block | Type |
+|---|---|---|---|
+| Public Subnet 1 | AZ-1 | `10.0.1.0/24` | Public |
+| Public Subnet 2 | AZ-2 | `10.0.2.0/24` | Public |
+| Private Subnet 1 | AZ-1 | `10.0.3.0/24` | Private |
+| Private Subnet 2 | AZ-2 | `10.0.4.0/24` | Private |
+
+*Note: These subnet CIDR blocks are an example allocation within the VPC CIDR range.*
+
+### Network Traffic Flow
+
+**Public Resources:**
+
+`Public EC2 → Public Route Table → Internet Gateway → Internet`
+
+**Private Resources:**
+
+`Private EC2 → Private Route Table → NAT Gateway → Internet`
+
+**Direct Inbound Internet Access:**
+
+`Internet → Private EC2 ❌ Blocked`
+
+## ⚙️ Implementation Steps
+
+### 1. VPC Creation
+- Create a custom VPC with CIDR block `10.0.0.0/16`.
+- Enable DNS resolution and DNS hostnames.
+- Select two Availability Zones for deployment.
+
+### 2. Subnet Configuration
+- Create two public subnets across separate Availability Zones.
+- Create two private subnets across separate Availability Zones.
+- Allocate appropriate CIDR blocks to each subnet.
+- Enable public IPv4 address assignment for public subnets where required.
+
+### 3. Internet Gateway Configuration
+- Create an Internet Gateway.
+- Attach it to the custom VPC.
+- Configure the public route table with a default route (`0.0.0.0/0`) pointing to the Internet Gateway.
+
+### 4. NAT Gateway Configuration
+- Allocate an Elastic IP address.
+- Create a NAT Gateway in one of the public subnets.
+- Configure the private route table with a default route (`0.0.0.0/0`) pointing to the NAT Gateway.
+
+### 5. Route Table Configuration
+- Create a public route table and associate it with both public subnets.
+- Create a private route table and associate it with both private subnets.
+- Verify that public and private traffic follows the intended routes.
+
+### 6. EC2 Instance Deployment
+- Launch EC2 instances in the private subnets.
+- Configure appropriate Security Groups.
+- Verify private instance connectivity.
+- Test outbound Internet access through the NAT Gateway.
+
+### 7. Security Groups and Network ACLs
+- Configure Security Groups to control instance-level traffic.
+- Configure Network ACLs to control subnet-level traffic.
+- Understand the difference between stateful Security Groups and stateless Network ACLs.
+- Test network access based on the configured rules.
+
+### 8. Connectivity Testing and Troubleshooting
+- Verify Internet connectivity from public resources.
+- Verify outbound Internet connectivity from private instances.
+- Confirm that private instances cannot be accessed directly from the Internet.
+- Troubleshoot routing, Security Groups, Network ACLs and NAT Gateway connectivity issues.
+
+## 🔍 Expected Results
+
+The completed infrastructure should demonstrate:
+
+- Public resources can communicate with the Internet through the Internet Gateway.
+- Private resources can access the Internet through the NAT Gateway.
+- Private instances do not have direct inbound Internet access.
+- Public and private subnets are isolated through separate route tables.
+- Security Groups and Network ACLs enforce the intended network access policies.
+- Network connectivity can be verified and troubleshooting can be performed successfully.
+
+## 📚 Key Concepts Learned
+
+- Amazon VPC architecture.
+- CIDR addressing and subnetting.
+- Public and private subnet configuration.
+- Internet Gateway and NAT Gateway.
+- Elastic IP addresses.
+- Route tables and routing.
+- Security Groups vs Network ACLs.
+- Stateful vs stateless traffic filtering.
+- Private EC2 connectivity.
+- AWS network troubleshooting.
+- Network isolation and security best practices.
+
+## 🚀 Project Goal
+
+The primary goal of this project is to develop a practical understanding of AWS networking and how its components work together to create a secure and highly available network infrastructure.
+
+This project provides hands-on experience with VPC design, subnetting, routing, Internet connectivity, network security and troubleshooting.
+
+---
+
+**Project Status:** Phase 2 – VPC Networking and Network Security
