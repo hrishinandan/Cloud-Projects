@@ -104,3 +104,69 @@ The completed infrastructure should demonstrate the following:
 - Application availability maintained during individual instance failures, provided healthy capacity remains available.
 
 ## 📚 Key Concepts
+📚 Key Concepts Learned
+
+AWS VPC and subnet architecture.
+
+Public and private network segmentation.
+
+Availability Zones and fault tolerance.
+
+Application Load Balancing.
+
+Target Groups and health checks.
+
+EC2 Launch Templates.
+
+Auto Scaling Groups.
+
+Automatic instance replacement.
+
+High availability and infrastructure resilience.
+
+🚀 Project Goal
+
+The primary goal of this project is to understand how multiple AWS services work together to build a scalable, highly available and resilient application infrastructure.
+
+This project provides practical experience with AWS networking, compute resources, load balancing, automated scaling and failure recovery.
+
+Project Status: Phase 1 – Infrastructure Setup and High Availability
+
+
+# AWS VPC – Secure and Highly Available Network Architecture
+
+## Phase 2 – VPC Networking and Network Security
+
+## 📌 Project Overview
+
+This project focuses on designing and implementing a secure, scalable, and highly available Virtual Private Cloud (VPC) on AWS.
+
+The infrastructure is deployed across two Availability Zones with separate public and private subnets to provide network isolation, controlled Internet connectivity, and improved availability.
+
+An Internet Gateway (IGW) provides Internet connectivity to public resources, while a NAT Gateway allows private resources to access the Internet for outbound communication without exposing them to direct inbound Internet traffic.
+
+## 🎯 Project Objectives
+
+- Design a production-style VPC across two Availability Zones.
+- Create separate public and private subnets.
+- Configure Internet connectivity using an Internet Gateway.
+- Provide outbound Internet access to private resources through a NAT Gateway.
+- Configure public and private route tables.
+- Understand and implement Security Groups and Network ACLs.
+- Deploy EC2 instances in private subnets.
+- Verify network connectivity and troubleshoot connectivity issues.
+
+## 🏗️ AWS Services and Components Used
+
+| Component           | Purpose |
+|---|---|
+| Amazon VPC           | Create an isolated network environment |
+| Availability Zones   | Provide infrastructure redundancy |
+| Public Subnets       | Host resources requiring direct Internet connectivity |
+| Private Subnets      | Host resources isolated from direct Internet access |
+| Internet Gateway (IGW) | Enable Internet connectivity for public resources |
+| NAT Gateway          | Allow outbound Internet access from private resources |
+| Route Tables         | Control network traffic routing |
+| Amazon EC2           | Deploy instances for connectivity testing |
+| Security Groups      | Control instance-level inbound and outbound traffic |
+| Network ACLs         | Control subnet
