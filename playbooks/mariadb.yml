@@ -1,0 +1,7 @@
+---
+- name: Deploy MariaDB Database Server
+  hosts: dbservers
+  become: true
+
+  roles:
+    - mariadb

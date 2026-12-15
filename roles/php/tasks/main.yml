@@ -1,0 +1,33 @@
+---
+- name: Install PHP packages
+  ansible.builtin.dnf:
+    name: "{{ php_packages }}"
+    state: present
+
+- name: Enable and start PHP-FPM
+  ansible.builtin.service:
+    name: "{{ php_fpm_service }}"
+    state: started
+    enabled: true
+
+- name: Deploy secure database configuration
+  ansible.builtin.template:
+    src: db-config.php.j2
+    dest: /etc/lamp-db-config.php
+    owner: root
+    group: apache
+    mode: '0640'
+
+
+- name: Deploy PHP test application
+  ansible.builtin.template:
+    src: index.php.j2
+    dest: "{{ php_document_root }}/index.php"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Remove old static homepage
+  ansible.builtin.file:
+    path: "{{ php_document_root }}/index.html"
+    state: absent

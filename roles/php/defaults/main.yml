@@ -1,0 +1,18 @@
+---
+php_packages:
+  - php
+  - php-cli
+  - php-common
+  - php-fpm
+  - php-mysqlnd
+
+php_fpm_service: php-fpm
+php_document_root: /var/www/html
+
+
+# Database connection settings
+php_db_host: "192.168.1.60"
+php_db_port: 3306
+php_db_name: "lampdb"
+php_db_user: "lampuser"
+php_db_password: "{{ mariadb_app_password }}"

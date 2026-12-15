@@ -1,0 +1,13 @@
+---
+mariadb_packages:
+  - mariadb-server
+  - mariadb
+
+mariadb_service: mariadb
+mariadb_port: 3306
+mariadb_bind_address: "192.168.1.60"
+mariadb_allowed_source: "192.168.1.100"
+
+mariadb_database: lampdb
+mariadb_app_user: lampuser
+mariadb_app_host: 192.168.1.100

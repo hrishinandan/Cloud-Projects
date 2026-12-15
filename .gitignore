@@ -1,0 +1,12 @@
+# Ansible Vault secrets
+inventory/group_vars/dbservers/vault.yml
+inventory/group_vars/webservers/vault.yml
+
+# Temporary files
+*.retry
+*.swp
+*~
+
+# Python cache
+__pycache__/
+*.pyc

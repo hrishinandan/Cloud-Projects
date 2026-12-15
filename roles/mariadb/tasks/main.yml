@@ -1,0 +1,59 @@
+---
+- name: Install MariaDB packages
+  ansible.builtin.dnf:
+    name: "{{ mariadb_packages }}"
+    state: present
+
+- name: Enable and start MariaDB
+  ansible.builtin.service:
+    name: "{{ mariadb_service }}"
+    state: started
+    enabled: true
+      
+- name: Configure MariaDB remote access
+  ansible.builtin.template:
+    src: remote-access.cnf.j2
+    dest: /etc/my.cnf.d/remote-access.cnf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart MariaDB
+
+
+- name: Create LAMP database
+  community.mysql.mysql_db:
+    name: "{{ mariadb_database }}"
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
+    login_user: root
+
+- name: Create application database user
+  community.mysql.mysql_user:
+    name: "{{ mariadb_app_user }}"
+    host: "{{ mariadb_app_host }}"
+    password: "{{ mariadb_app_password }}"
+    priv: "{{ mariadb_database }}.*:ALL"
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
+    login_user: root
+
+- name: Create visitors table
+  community.mysql.mysql_query:
+    login_db: "{{ mariadb_database }}"
+    login_unix_socket: /var/lib/mysql/mysql.sock
+    login_user: root
+    query: |
+      CREATE TABLE IF NOT EXISTS visitors (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+
+- name: Allow MariaDB access from web server only
+  ansible.posix.firewalld:
+    zone: public
+    rich_rule: 'rule family="ipv4" source address="192.168.1.100" port port="3306" protocol="tcp" accept'
+    permanent: true
+    immediate: true
+    state: enabled
+

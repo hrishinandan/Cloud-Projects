@@ -1,0 +1,227 @@
+
+<?php
+require_once '/etc/lamp-db-config.php';
+
+$message = '';
+$visitors = [];
+
+try {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['name'])) {
+        $name = trim($_POST['name']);
+
+        if ($name !== '' && strlen($name) <= 100) {
+            $stmt = $pdo->prepare(
+                "INSERT INTO visitors (name) VALUES (:name)"
+            );
+            $stmt->execute(['name' => $name]);
+            $message = "Visitor registered successfully!";
+        }
+    }
+
+    $stmt = $pdo->query(
+        "SELECT id, name, created_at FROM visitors ORDER BY id DESC"
+    );
+
+    $visitors = $stmt->fetchAll();
+
+} catch (PDOException $e) {
+    error_log("Application database error: " . $e->getMessage());
+    http_response_code(500);
+    $message = "Database operation failed. Please check the server logs.";
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My LAMP Project</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --wine: #722f37;
+            --ink: #292326;
+            --white: #ffffff;
+            --blush: #ead9dc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: var(--wine);
+            color: var(--ink);
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        main {
+            width: 100%;
+            max-width: 620px;
+            background: var(--white);
+            padding: clamp(32px, 7vw, 64px);
+            outline: 1px solid rgba(255,255,255,.4);
+            outline-offset: 10px;
+        }
+
+        h1 {
+            font-family: "Cormorant Garamond", Garamond, Georgia, serif;
+            font-weight: 500;
+            font-size: clamp(2.2rem, 7vw, 3.4rem);
+            line-height: 1.1;
+            color: var(--wine);
+        }
+
+        h2 {
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin: 28px 0 6px;
+        }
+
+        dl {
+            margin-top: 32px;
+            border-top: 1px solid var(--blush);
+        }
+
+        dl div {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--blush);
+        }
+
+        dd {
+            margin: 0;
+            color: var(--wine);
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid var(--blush);
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: var(--wine);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: .9;
+        }
+
+        .message {
+            color: var(--wine);
+            font-weight: 600;
+        }
+
+        .visitor {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--blush);
+        }
+
+        .visitor small {
+            display: block;
+            color: #75666a;
+        }
+
+        footer {
+            margin-top: 32px;
+            font-size: .85rem;
+            color: #75666a;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+
+    <h1>Welcome to My LAMP Project</h1>
+
+    <h2>PHP + MariaDB Integration Successful</h2>
+
+    <p>PHP is running and connected to the database server.</p>
+
+    <dl>
+        <div>
+            <dt>PHP version</dt>
+            <dd><?php echo htmlspecialchars(phpversion()); ?></dd>
+        </div>
+
+        <div>
+            <dt>Server IP</dt>
+            <dd>
+                <?php echo htmlspecialchars($_SERVER['SERVER_ADDR'] ?? 'Unavailable'); ?>
+            </dd>
+        </div>
+
+        <div>
+            <dt>Database</dt>
+            <dd>MariaDB - lampdb</dd>
+        </div>
+    </dl>
+
+    <h2>Register a Visitor</h2>
+
+    <?php if ($message): ?>
+        <p class="message">
+            <?php echo htmlspecialchars($message); ?>
+        </p>
+    <?php endif; ?>
+
+    <form method="POST">
+        <input
+            type="text"
+            name="name"
+            maxlength="100"
+            placeholder="Enter your name"
+            required
+        >
+        <button type="submit">Save Visitor</button>
+    </form>
+
+    <h2>Registered Visitors</h2>
+
+    <?php if (empty($visitors)): ?>
+        <p>No visitors registered yet.</p>
+    <?php else: ?>
+        <?php foreach ($visitors as $visitor): ?>
+            <div class="visitor">
+                <strong>
+                    <?php echo htmlspecialchars($visitor['name']); ?>
+                </strong>
+                <small>
+                    <?php echo htmlspecialchars($visitor['created_at']); ?>
+                </small>
+            </div>
+        <?php endforeach; ?>
+    <?php endif; ?>
+
+    <footer>
+        Managed using Ansible Automation.
+    </footer>
+
+</main>
+</body>
+</html>
+

@@ -1,0 +1,6 @@
+---
+- name: Deploy PHP Application
+  hosts: webservers
+  become: true
+  roles:
+    - php

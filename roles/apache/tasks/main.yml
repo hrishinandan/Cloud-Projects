@@ -1,0 +1,21 @@
+
+---
+- name: Install Apache web server
+  ansible.builtin.dnf:
+    name: "{{ apache_package }}"
+    state: present
+
+- name: Enable and start Apache
+  ansible.builtin.service:
+    name: "{{ apache_service }}"
+    state: started
+    enabled: true
+
+- name: Deploy website homepage
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ apache_document_root }}/index.html"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Apache

@@ -1,0 +1,6 @@
+---
+# defaults file for roles/apache
+apache_package: httpd
+apache_service: httpd
+apache_document_root: /var/www/html
+apache_page_title: "Anisble LAMP Project"
